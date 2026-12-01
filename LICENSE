@@ -1,25 +1,21 @@
-pdprobe Commercial Software License Agreement (EULA)
-Version 1.0 — Effective 2026
+MIT License
 
-Copyright (c) 2026 Raymond de Oliveira. All rights reserved.
+Copyright (c) 2026 Raymond de Oliveira
 
-1. GRANT OF LICENSE
-pdprobe (and its pdctl alias and libpdprobe.a library) is distributed under two tiers:
-(a) Free Core Tier: USB-C host and tester discovery (probe), USB-PD PDO/RDO
-    auditing (audit), live and fixture telemetry (telemetry), safe 5V rollback
-    (reset), --dry-run trigger validation, --describe, --help, --version, and
-    the stdio MCP server (mcp) for read-only and dry_run=true tool calls.
-(b) Commercial Pro Tier ($29 USD one-time perpetual Polar.sh license, up to 3
-    personal machines): live hardware PD/PPS/EPR-AVS triggering via `pdprobe
-    trigger` and `trigger_pd_pps` (`dry_run: false`). Open-source builds
-    compiled with `-DOSS_EDITION` unlock all capabilities offline with no
-    license checks.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-2. RESTRICTIONS
-Except where permitted under an explicit MIT License distribution by the
-copyright holder, redistribution, resale, or license bypass is prohibited.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-3. HARDWARE SAFETY & DISCLAIMER OF WARRANTY
-THIS SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED. THE COPYRIGHT HOLDER IS NOT LIABLE FOR ANY HARDWARE, POWER DELIVERY,
-CHARGER, OR DEVICE DAMAGE ARISING FROM USE OF THIS SOFTWARE.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

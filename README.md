@@ -205,5 +205,7 @@ Run `pdprobe --help` for the full option summary and `pdprobe --describe` for th
 
 ## License & Support
 
-- **License**: Proprietary Commercial EULA (`LICENSE`). Open-source `-DOSS_EDITION` compile seam included in source.
+- **License**: Proprietary Commercial EULA (`COMMERCIAL_LICENSE.md`). Open-source `-DOSS_EDITION` compile seam included in source.
 - **Security**: See `SECURITY.md` for snapshot/cache permissions, key handling, and vulnerability reporting via GitHub Security Advisories (`raydeoliveira/pdprobe`).
+
+Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).
