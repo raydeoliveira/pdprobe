@@ -25,7 +25,7 @@ Validated license metadata (14-day offline grace period) is stored with `0600` p
 - `~/.config/pdprobe/license.json`, or
 - `$XDG_STATE_HOME/pdprobe/license.json`.
 
-## Free Core vs. Pro Comparison (`v0.2.0`)
+## Free Core vs. Pro Comparison (`v0.3.0`)
 
 | Feature | Free Core | Pro ($29 one-time) |
 |---|---|---|

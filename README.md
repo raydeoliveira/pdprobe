@@ -17,28 +17,16 @@ pdprobe audit
 
 ```text
 Host: Mac16,6 (macos)
-Port port0 (Port-USB-C@1) attached=yes
-Device: host (unknown)  VBUS=5245mV IBUS=102mA
-  PDO #1 Fixed 5.00V @ 3.00A (15.0W)
-  PDO #2 Fixed 9.00V @ 3.00A (27.0W)
-  PDO #3 Fixed 12.00V @ 3.00A (36.0W)
-  PDO #4 Fixed 15.00V @ 3.00A (45.0W)
-  PDO #5 Fixed 20.00V @ 4.80A (96.0W)
-  PDO #6 spr_pps 5.00-21.00V @ 5.00A
-  Summary: Draw/contract 0W is below 105W source max (104W headroom) (PPS, EPR, 5A cable)
-Port port1 (Port-USB-C@2) attached=no
+Port port0 (Port-USB-C@1) attached=yes role=source
+Device: host (unknown)  VBUS=5245mV IBUS=104mA
+  Summary: Host is the power source here (output 5245 mV / 104 mA); no sink contract
+Port port1 (Port-USB-C@2) attached=no role=inactive
 Device: host (unknown)  VBUS=0mV IBUS=0mA
   Summary: Unattached (no active USB-C PD contract)
-Port port2 (Port-USB-C@3) attached=yes
-Device: host (unknown)  VBUS=5210mV IBUS=5mA
-  PDO #1 Fixed 5.00V @ 3.00A (15.0W)
-  PDO #2 Fixed 9.00V @ 3.00A (27.0W)
-  PDO #3 Fixed 12.00V @ 3.00A (36.0W)
-  PDO #4 Fixed 15.00V @ 3.00A (45.0W)
-  PDO #5 Fixed 20.00V @ 3.25A (65.0W)
-  PDO #6 spr_pps 3.30-16.00V @ 3.25A
-  Summary: Near source max (65W / 65W max; 0W headroom) (PPS, 5A cable)
-Port port3 (Port-MagSafe 3@1) attached=yes
+Port port2 (Port-USB-C@3) attached=no role=inactive
+Device: host (unknown)  VBUS=0mV IBUS=0mA
+  Summary: Unattached; the controller's PDOs/RDO are retained from an earlier connection
+Port port3 (Port-MagSafe 3@1) attached=yes role=sink
 Device: host (140W USB-C Power Adapter)  VBUS=20000mV IBUS=4690mA
   PDO #1 Fixed 5.00V @ 2.96A (14.8W)
   PDO #2 Fixed 9.00V @ 2.97A (26.7W)
@@ -46,6 +34,8 @@ Device: host (140W USB-C Power Adapter)  VBUS=20000mV IBUS=4690mA
   PDO #4 Fixed 20.00V @ 4.69A (93.8W)
   Summary: Near source max (93W / 93W max; 0W headroom) (EPR, 5A cable)
 ```
+
+PDOs and the active RDO are shown only for a port that IOPort reports `ConnectionActive` and FedDetails reports as a sink. `port0` above is the Mac supplying 5 V to an attached device; `port2` still holds an earlier charger's PDOs, which are not shown as a contract. The adapter name and VBUS/IBUS go to the port whose PDO list matches the adapter's `UsbHvcMenu`. The `(EPR, 5A cable)` tags come from PDO fields: the EPR Mode Capable bit in PDO #1 and the 4.69 A offer in PDO #4.
 
 ## What It Does / What It Does Not Do
 
@@ -77,7 +67,7 @@ Device: host (140W USB-C Power Adapter)  VBUS=20000mV IBUS=4690mA
 | Unattended / scripted trigger automation (`--yes`, `--from-json -`) | — | Included |
 | Live AI-agent MCP hardware writes (`trigger_pd_pps` with `dry_run: false`) | — | Included |
 
-Commercial Pro licenses are one-time perpetual via [Polar.sh](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) (3 personal machines, 14-day offline grace cache at `$XDG_CONFIG_HOME/pdprobe/license.json`).
+Commercial Pro licenses are one-time perpetual via [Polar.sh](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) (3 personal machines, 14-day offline grace cache at `$XDG_CONFIG_HOME/pdprobe/license.json`). The `pdprobe license` commands call the system `curl`; where it is missing they answer `CURL_SPAWN_FAILED`. Nothing else in pdprobe uses the network.
 
 ## Install & Uninstall
 
@@ -91,19 +81,19 @@ brew install pdprobe
 ### Linux x86_64 Direct Tarball + Rootless udev Rules
 
 ```bash
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.2.0/pdprobe-0.2.0-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.2.0/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.0/pdprobe-0.3.0-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.0/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf pdprobe-0.2.0-linux-x86_64.tar.gz
-sudo install -m 0755 pdprobe-0.2.0-linux-x86_64/pdprobe /usr/local/bin/pdprobe
+tar -xzf pdprobe-0.3.0-linux-x86_64.tar.gz
+sudo install -m 0755 pdprobe-0.3.0-linux-x86_64/pdprobe /usr/local/bin/pdprobe
 sudo ln -sf pdprobe /usr/local/bin/pdctl
-sudo install -m 0644 pdprobe-0.2.0-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
+sudo install -m 0644 pdprobe-0.3.0-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
 ### One-Click MCP Bundle & Client Config (Claude / Cursor / Codex)
 
-Download `pdprobe-0.2.0-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.2.0), or point any MCP client at `pdprobe` installed on your `$PATH`:
+Download `pdprobe-0.3.0-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.0), or point any MCP client at `pdprobe` installed on your `$PATH`:
 
 ```json
 {
@@ -201,7 +191,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion
 | `5` | Commercial Pro license missing, invalid, or expired (PPS/EPR, scripted `--yes`/`--from-json`, or live `trigger_pd_pps` with `dry_run: false`) |
 | `130` | Interrupted (`SIGINT` / `SIGTERM`) after clean safe-5V rollback |
 
-Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.2.0"`).
+Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.3.0"`).
 
 ## License & Support
 

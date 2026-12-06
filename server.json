@@ -3,7 +3,7 @@
   "name": "io.github.raydeoliveira/pdprobe",
   "title": "pdprobe",
   "description": "USB-C PD/PPS auditor, telemetry reader & trigger MCP server for Apple Silicon, KM003C, and FNB58.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "websiteUrl": "https://github.com/raydeoliveira/pdprobe",
   "repository": {
     "url": "https://github.com/raydeoliveira/pdprobe",
@@ -12,9 +12,9 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/raydeoliveira/pdprobe/releases/download/v0.2.0/pdprobe-0.2.0-macos-arm64.mcpb",
-      "version": "0.2.0",
-      "fileSha256": "27fae7a4b579c207b52cc2d5d79cfb36023cc6a52b08aa40b483f5eeff462a93",
+      "identifier": "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.0/pdprobe-0.3.0-macos-arm64.mcpb",
+      "version": "0.3.0",
+      "fileSha256": "6822fd4d6e4a01b38cf5511a63b129ac698a653db0af29ecd791e7f96bbf6a4b",
       "transport": {
         "type": "stdio"
       },
