@@ -8,6 +8,6 @@
 - **AI-Agent & MCP Contract**: `--describe` manifest, `--json` envelope (`schema_version: 1`), `--from-json -` composability, `--sim` & `--fixture` modes, exit codes (`0, 1, 2, 3, 4, 5, 130`), `SKILL.md` (`name: pdprobe`), `server.json` (`io.github.raydeoliveira/pdprobe`), and stdio JSON-RPC 2.0 `pdprobe mcp` (`2024-11-05`) with 6 tools (`list_pd_profiles`, `probe_pd_devices`, `audit_pdos`, `read_pd_telemetry`, `trigger_pd_pps`, `reset_pd_safe5v`).
 
 ## Install & Licensing
-- Homebrew: `brew tap raydeoliveira/tap && brew install pdprobe` (`pdctl` symlink included) or `make release` / `make release OSS_EDITION=1`.
+- Homebrew: `brew install raydeoliveira/tap/pdprobe` (`pdctl` symlink included) or `make release` / `make release OSS_EDITION=1`.
 - Free Core: `probe`, `audit` (with bottleneck `diagnostics`), `telemetry` (with `summary`), `reset`, `--dry-run`, `--describe`, `--version`, `--help`, read-only/dry-run `mcp`, and interactive fixed SPR (`5–20V`, `<=100W`) live triggers.
 - Commercial Pro ($29 one-time via Polar.sh: https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz, or `-DOSS_EDITION` offline build): programmable PPS/EPR-AVS live triggers, scripted `--yes`/`--from-json`, and live MCP `trigger_pd_pps` (`dry_run: false`).

@@ -12,7 +12,7 @@ description: >-
 
 ## Install & Discovery
 ```bash
-brew tap raydeoliveira/tap && brew install pdprobe
+brew install raydeoliveira/tap/pdprobe
 # Discover CLI + MCP capabilities in one call:
 pdprobe --describe
 pdprobe --version --json
