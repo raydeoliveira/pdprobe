@@ -1,5 +1,7 @@
 # pdprobe (`pdprobe` / `pdctl`)
 
+[![raydeoliveira/pdprobe MCP server](https://glama.ai/mcp/servers/raydeoliveira/pdprobe/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/pdprobe)
+
 > **Product Hub:** [raymonddeoliveira.com/software#pdprobe](https://www.raymonddeoliveira.com/software#pdprobe) · **Buy pdprobe Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/pdprobe) · **Official MCP Registry:** [io.github.raydeoliveira/pdprobe](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/pdprobe) · **Free Core:** `brew install raydeoliveira/tap/pdprobe`
 
 Audits USB-C Power Delivery Objects (PDOs) with charger/cable bottleneck diagnostics, reads live VBUS/IBUS/Power/CC/D+/D-/Temp telemetry with session summaries, and triggers PD/PPS/EPR-AVS voltages on macOS (Apple Silicon IOKit, `arm64`/`x86_64`) and Linux (`sysfs`, `hidraw`, `usbfs`, `/dev/ttyACM*`) from a **217,264-byte (~212 KB)** C17 binary, `libpdprobe.a` static library (**307,472 bytes / ~300 KB**), and stdio JSON-RPC 2.0 MCP server (`pdctl` symlink alias included).
