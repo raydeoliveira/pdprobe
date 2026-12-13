@@ -9,11 +9,11 @@
 
 ## Price & Billing Model
 - **$29 USD** — One-time purchase ([Polar Checkout](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz), Perpetual License, v0.x updates included, up to 3 personal machines).
-- **Generous Free Core Tier** included in the same **217,264-byte (~212 KB)** stripped macOS `arm64` binary (`probe`, `audit` with charger/cable bottleneck diagnostics, `telemetry` with session min/avg/max/mWh summary, `reset`, `--dry-run`, `--describe`, read-only/`dry_run: true` MCP tools, AND interactive fixed SPR `5V–20V` live triggers).
+- **Generous Free Core Tier** included in the same **269,072-byte (~263 KB)** stripped macOS `arm64` binary (`probe`, `audit` with charger/cable bottleneck diagnostics, `telemetry` with session min/avg/max/mWh summary, `reset`, `--dry-run`, `--describe`, read-only/`dry_run: true` MCP tools, AND interactive fixed SPR `5V–20V` live triggers).
 - **Open-Source Compile Seam**: Building from source with `-DOSS_EDITION` (`make release OSS_EDITION=1`) unlocks all features offline with zero license checks.
 
 ## Summary
-Replace Windows-only vendor tools for Power-Z KM003C, FNIRSI FNB58, and Apple Silicon USB-C ports with a single zero-dependency C17 CLI (`pdprobe` / `pdctl`), static library (`libpdprobe.a`), and local stdio MCP server (`2024-11-05`). Diagnose MacBook charger/cable bottlenecks with no dongle attached, stream VBUS/IBUS/Power/CC/D+/D-/Temp telemetry, and trigger PD/PPS/EPR-AVS voltages with atomic snapshots and automatic 5V rollback.
+Replace Windows-only vendor tools for Power-Z KM003C, FNIRSI FNB58, and Apple Silicon USB-C ports with a single zero-dependency C17 CLI (`pdprobe` / `pdctl`), static library (`libpdprobe.a`), and local stdio MCP server (`2025-03-26`). Diagnose MacBook charger/cable bottlenecks with no dongle attached, stream VBUS/IBUS/Power/CC/D+/D-/Temp telemetry, and trigger PD/PPS/EPR-AVS voltages with atomic snapshots and automatic 5V rollback.
 
 ## Activation & Cache Storage
 ```bash
@@ -25,7 +25,7 @@ Validated license metadata (14-day offline grace period) is stored with `0600` p
 - `~/.config/pdprobe/license.json`, or
 - `$XDG_STATE_HOME/pdprobe/license.json`.
 
-## Free Core vs. Pro Comparison (`v0.3.0`)
+## Free Core vs. Pro Comparison (`v0.3.1`)
 
 | Feature | Free Core | Pro ($29 one-time) |
 |---|---|---|

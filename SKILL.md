@@ -24,7 +24,7 @@ pdprobe --help
 ## Free Core vs. Commercial Pro Boundary
 - **Free Core**: `probe`, `audit` (with `diagnostics` bottleneck analysis), `telemetry` (with `summary` min/avg/max/mWh), `reset`, `--dry-run`, `--describe`, `--version`, `--help`, read-only/`dry_run: true` MCP tools, and interactive TTY fixed SPR live triggers (`5V–20V`, `<=100W`, no `--yes`/`--from-json`).
 - **Pro ($29 one-time)**: Programmable PPS (`20 mV` stepping) & EPR-AVS (`>20V` / `<=240W`) live triggers, unattended `--yes` / `--from-json -` scripting, and live MCP `trigger_pd_pps` calls (`dry_run: false`). Exit `5` hints include the Polar.sh checkout URL (`https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz`).
-- The public v0.3.0 release provides macOS arm64 and Linux x86_64 archives. [Release downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.0)
+- The public v0.3.1 release provides macOS arm64 and Linux x86_64 archives. [Release downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.1)
 
 ## Safe Read-Only & Trigger Workflow
 
@@ -79,7 +79,7 @@ pdprobe audit --device km003c --sim --json \
 - `trigger`: Negotiate PD/PPS/EPR-AVS voltage/current with `lstat` snapshot and safe-5V rollback (`--voltage-mv`, `--current-ma`, `--mode fixed|pps|spr-avs|epr-avs|auto`, `--pdo-index 1..15`, `--confirm-timeout`, `--allow-epr`, `--experimental`, `--dry-run`, `--yes`, `--from-json`, `--fixture`, `--sim`, `--json`).
 - `reset`: Revert active trigger to safe 5V (always Free Core; `--device`, `--dry-run`, `--yes`, `--fixture`, `--sim`, `--json`).
 - `license`: Manage Polar.sh license (`activate|status|deactivate`, `--key`, `--force-local`, `--json`; falls back to `PDPROBE_LICENSE_KEY`).
-- `mcp`: Run newline-delimited stdio JSON-RPC 2.0 MCP server (`protocolVersion: "2024-11-05"`).
+- `mcp`: Run newline-delimited stdio JSON-RPC 2.0 MCP server (`protocolVersion: "2025-03-26"`).
 
 ## Native MCP Server (`pdprobe mcp`)
 

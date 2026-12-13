@@ -4,7 +4,7 @@
 
 > **Product Hub:** [raymonddeoliveira.com/software#pdprobe](https://www.raymonddeoliveira.com/software#pdprobe) · **Buy pdprobe Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/pdprobe) · **Official MCP Registry:** [io.github.raydeoliveira/pdprobe](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/pdprobe) · **Free Core:** `brew install raydeoliveira/tap/pdprobe`
 
-Audits USB-C Power Delivery Objects (PDOs) with charger/cable bottleneck diagnostics, reads live VBUS/IBUS/Power/CC/D+/D-/Temp telemetry with session summaries, and triggers PD/PPS/EPR-AVS voltages on macOS (Apple Silicon IOKit, `arm64`/`x86_64`) and Linux (`sysfs`, `hidraw`, `usbfs`, `/dev/ttyACM*`) from a **217,264-byte (~212 KB)** C17 binary, `libpdprobe.a` static library (**307,472 bytes / ~300 KB**), and stdio JSON-RPC 2.0 MCP server (`pdctl` symlink alias included).
+Audits USB-C Power Delivery Objects (PDOs) with charger/cable bottleneck diagnostics, reads live VBUS/IBUS/Power/CC/D+/D-/Temp telemetry with session summaries, and triggers PD/PPS/EPR-AVS voltages on macOS (Apple Silicon IOKit, `arm64`/`x86_64`) and Linux (`sysfs`, `hidraw`, `usbfs`, `/dev/ttyACM*`) from a **269,072-byte (~263 KB)** C17 binary, `libpdprobe.a` static library (**374,520 bytes / ~366 KB**), and stdio JSON-RPC 2.0 MCP server (`pdctl` symlink alias included).
 
 Measured on macOS `27.3` (`Mac16,6`, `arm64`, `clang`): `pdprobe --version` cold-start latency is **4.65 ms min / 5.40 ms median** with zero external runtime dependencies (`IOKit` + `CoreFoundation` on macOS; `sysfs`, `hidraw`, `usbfs`, and POSIX libc on Linux).
 
@@ -82,19 +82,19 @@ brew install raydeoliveira/tap/pdprobe
 ### Linux x86_64 Direct Tarball + Rootless udev Rules
 
 ```bash
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.0/pdprobe-0.3.0-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.0/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.1/pdprobe-0.3.1-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.1/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf pdprobe-0.3.0-linux-x86_64.tar.gz
-sudo install -m 0755 pdprobe-0.3.0-linux-x86_64/pdprobe /usr/local/bin/pdprobe
+tar -xzf pdprobe-0.3.1-linux-x86_64.tar.gz
+sudo install -m 0755 pdprobe-0.3.1-linux-x86_64/pdprobe /usr/local/bin/pdprobe
 sudo ln -sf pdprobe /usr/local/bin/pdctl
-sudo install -m 0644 pdprobe-0.3.0-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
+sudo install -m 0644 pdprobe-0.3.1-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
 ### One-Click MCP Bundle & Client Config (Claude / Cursor / Codex)
 
-Download `pdprobe-0.3.0-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.0), or point any MCP client at `pdprobe` installed on your `$PATH`:
+Download `pdprobe-0.3.1-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.1), or point any MCP client at `pdprobe` installed on your `$PATH`:
 
 ```json
 {
@@ -166,10 +166,10 @@ pdprobe trigger --device km003c --voltage-mv 11400 --current-ma 3000 --mode pps 
 
 ### 3. Local Stdio MCP Server (`pdprobe mcp`)
 
-`pdprobe mcp` speaks newline-delimited JSON-RPC 2.0 (`protocolVersion: "2024-11-05"`), emits zero stdout bytes for notifications (`notifications/initialized`), and exposes 6 strict `additionalProperties: false` tools (`list_pd_profiles`, `probe_pd_devices`, `audit_pdos`, `read_pd_telemetry`, `trigger_pd_pps`, `reset_pd_safe5v`). Mutating tools default to `dry_run: true`:
+`pdprobe mcp` speaks newline-delimited JSON-RPC 2.0 (`protocolVersion: "2025-03-26"`), emits zero stdout bytes for notifications (`notifications/initialized`), and exposes 6 strict `additionalProperties: false` tools (`list_pd_profiles`, `probe_pd_devices`, `audit_pdos`, `read_pd_telemetry`, `trigger_pd_pps`, `reset_pd_safe5v`) with full MCP `annotations` and per-parameter descriptions. Mutating tools default to `dry_run: true`:
 
 ```bash
-printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05"}}\n{"jsonrpc":"2.0","method":"notifications/initialized"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' | pdprobe mcp
+printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26"}}\n{"jsonrpc":"2.0","method":"notifications/initialized"}\n{"jsonrpc":"2.0","id":2,"method":"tools/list"}\n' | pdprobe mcp
 ```
 
 ## Safety & Rollback
@@ -192,7 +192,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion
 | `5` | Commercial Pro license missing, invalid, or expired (PPS/EPR, scripted `--yes`/`--from-json`, or live `trigger_pd_pps` with `dry_run: false`) |
 | `130` | Interrupted (`SIGINT` / `SIGTERM`) after clean safe-5V rollback |
 
-Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.3.0"`).
+Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.3.1"`).
 
 ## License & Support
 

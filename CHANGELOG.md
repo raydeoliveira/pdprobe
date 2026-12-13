@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1
+
+- **MCP `2025-03-26` Tool Metadata & Annotations**: Upgraded `pdprobe mcp` to `protocolVersion: "2025-03-26"`, added full MCP `annotations` (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on all 6 tools, added `description` and `examples` metadata to every schema parameter, and enriched tool descriptions with return-shape, safety-cap, Pro-license, and error behavior disclosures.
+- **Deterministic Staging Fix**: Preserved `$stage_dir` in `scripts/package_release.sh` so `.mcpb` packing and `server.json` sync read the freshly built release directory directly.
+
 ## 0.3.0
 
 Fixes from an adversarial QA pass. Every item below has a unit or e2e test; none of them was run on a physical KM003C or FNB58, or on a Linux machine with USB-C hardware attached.
