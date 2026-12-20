@@ -30,6 +30,8 @@ With USB-A in use, both cables give the same 45 W ceiling on USB-C. With USB-C a
 <details>
 <summary>Español · Comparar cables con el Samsung de 45 W de Perú</summary>
 
+[Compara los dos cables a 11 V en el navegador](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#es/EP-T4510XBEGCA/11000).
+
 ```bash
 brew install raydeoliveira/tap/pdprobe
 pdprobe audit --charger EP-T4510XBEGCA --at-mv 11000
@@ -43,6 +45,8 @@ Para automatizar solicitudes de voltaje con un medidor compatible, [pdprobe Pro 
 
 <details>
 <summary>Português do Brasil · Conferir a corrente do Samsung de 25 W em duas tensões</summary>
+
+Compare no navegador a corrente a [5,90 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR/EP-T2510NBPGBR/5900) e a [5,92 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR/EP-T2510NBPGBR/5920).
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -59,6 +63,8 @@ Para automatizar pedidos de tensão com um medidor compatível, [o pdprobe Pro c
 <details>
 <summary>العربية · مقارنة كابلين مع شاحن سامسونج بقدرة 45 واط في الخليج</summary>
 
+[قارن بين الكابلين عند جهد 11 فولت في المتصفح](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#ar/EP-T4510XBEGAE/11000).
+
 ```bash
 brew install raydeoliveira/tap/pdprobe
 pdprobe audit --charger EP-T4510XBEGAE --at-mv 11000
@@ -73,6 +79,8 @@ pdprobe audit --charger EP-T4510XBEGAE --at-mv 11000
 <details>
 <summary>简体中文 · 查看小米 AD652G 双口同时使用时的功率上限</summary>
 
+[在浏览器中查看 20 V 时单口和双口的功率上限](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#zh-CN/AD652G/20000)。
+
 ```bash
 brew install raydeoliveira/tap/pdprobe
 pdprobe audit --charger AD652G --at-mv 20000
@@ -81,6 +89,20 @@ pdprobe audit --charger AD652G --at-mv 20000
 看两行最右侧的数值。电压为 20 V 时，单用 USB-C 口，3 A 线和 5 A 线对应的功率上限分别为 60 W 和 65 W。同时使用 USB-A 口时，换哪种线，USB-C 口的上限都是 45 W。此功能免费，结果按厂商规格计算，不能代表手机实际充电功率。
 
 如需配合兼容的测试仪自动请求电压，可[一次性支付 29 美元购买 pdprobe Pro](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz)。
+
+</details>
+
+<details>
+<summary>Français · Comparer deux câbles avec le chargeur Samsung 45 W vendu en Afrique</summary>
+
+Vérifiez la référence sur le chargeur. Pour le modèle EP-T4510XBEGWW, [comparez les deux câbles à 11 V dans votre navigateur](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#fr/EP-T4510XBEGWW/11000).
+
+```bash
+brew install raydeoliveira/tap/pdprobe
+pdprobe audit --charger EP-T4510XBEGWW --at-mv 11000
+```
+
+À 11 V, la ligne `pps` indique un plafond de 33 W avec un câble de 3 A et de 44,55 W avec un câble de 5 A. Ces valeurs viennent de la fiche technique. Le téléphone peut tirer moins de puissance.
 
 </details>
 
@@ -191,22 +213,24 @@ Download `pdprobe-0.3.3-macos-arm64.mcpb` from [GitHub Releases](https://github.
   "mcpServers": {
     "pdprobe": {
       "command": "pdprobe",
-      "args": ["mcp"],
-      "env": {
-        "PDPROBE_LICENSE_KEY": ""
-      }
+      "args": ["mcp"]
     }
   }
 }
 ```
 
-### Build From Source (`pdprobe-src`)
+### Activate Pro on your existing installation
+
+Already using the free version? Keep it installed. The [macOS arm64 and Linux x86_64 downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3) work with the same [Pro license ($29 once)](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz). You can check a charger label or preview a voltage request without a key.
+
+For live PPS requests or scripted triggers, have your password manager supply `PDPROBE_LICENSE_KEY` to the first command. Run both commands as the account that runs pdprobe. Keep the key out of chat and MCP settings.
 
 ```bash
-make release                # Commercial binary (stripped pdprobe + pdctl symlink)
-make test && make test-oss  # ASan + UBSan unit suites
-make clean && make release OSS_EDITION=1  # -DOSS_EDITION (unlocks live triggers offline)
+pdprobe license activate --json
+pdprobe license status --json
 ```
+
+Check that `data.active` is `true` in the status response. To free up an activation before moving to another computer, run `pdprobe license deactivate` on the old one.
 
 ### Clean Uninstall
 
@@ -236,23 +260,21 @@ Every subcommand emits `{"schema_version": 1, "ok": ..., "command": "...", "data
 pdprobe probe --json
 pdprobe audit --device host --json
 pdprobe telemetry --device km003c --sim --count 4 --json
-pdprobe trigger --device km003c --sim --voltage-mv 9000 --mode pps --dry-run --json
 
 # Pipe upstream audit JSON directly into trigger preview:
 pdprobe audit --device km003c --sim --json \
   | pdprobe trigger --from-json - --device km003c --sim --voltage-mv 9000 --dry-run --json
 ```
 
-### 2. Interactive Free SPR Trigger vs. Pro Trigger
+### 2. Preview a programmable voltage request
+
+Try a simulated KM003C first. A 9 V PPS request at 3 A produces `"dry_run":true` and `"applied":false` in `data`.
 
 ```bash
-# Free Core: interactive fixed SPR trigger (5V-20V, <=100W) with 5V auto-revert
-pdprobe trigger --device km003c --voltage-mv 9000 --mode fixed
-
-# Commercial Pro: activate once, then run programmable PPS / EPR-AVS / --yes scripts
-pdprobe license activate --key "PDPROBE-XXXX-XXXX-XXXX"
-pdprobe trigger --device km003c --voltage-mv 11400 --current-ma 3000 --mode pps --yes --json
+pdprobe trigger --device km003c --sim --voltage-mv 9000 --current-ma 3000 --mode pps --dry-run --json
 ```
+
+A live PPS request requires a compatible meter and [Pro activation](#activate-pro-on-your-existing-installation). The host port is read-only.
 
 ### 3. Local Stdio MCP Server (`pdprobe mcp`)
 
@@ -286,7 +308,6 @@ Run `pdprobe --help` for the full option summary and `pdprobe --describe` for th
 
 ## License & Support
 
-- **License**: Proprietary Commercial EULA (`COMMERCIAL_LICENSE.md`). Open-source `-DOSS_EDITION` compile seam included in source.
 - **Security**: See `SECURITY.md` for snapshot/cache permissions, key handling, and vulnerability reporting via GitHub Security Advisories (`raydeoliveira/pdprobe`).
 
 Documentation, packaging manifests, Dockerfiles, and skill files in this public distribution repository are licensed under the [MIT License](LICENSE). Compiled release binaries, private source code, and hosted Pro/API services remain proprietary under [COMMERCIAL_LICENSE.md](COMMERCIAL_LICENSE.md).

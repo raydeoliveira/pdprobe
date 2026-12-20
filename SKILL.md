@@ -24,7 +24,9 @@ pdprobe --help
 ## Free Core vs. Commercial Pro Boundary
 - **Free Core**: `probe`, `audit` (with `diagnostics` bottleneck analysis), `telemetry` (with `summary` min/avg/max/mWh), `reset`, `--dry-run`, `--describe`, `--version`, `--help`, read-only/`dry_run: true` MCP tools, and interactive TTY fixed SPR live triggers (`5V–20V`, `<=100W`, no `--yes`/`--from-json`).
 - **Pro ($29 one-time)**: Programmable PPS (`20 mV` stepping) & EPR-AVS (`>20V` / `<=240W`) live triggers, unattended `--yes` / `--from-json -` scripting, and live MCP `trigger_pd_pps` calls (`dry_run: false`). Exit `5` hints include the Polar.sh checkout URL (`https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz`).
-- The public v0.3.3 release provides macOS arm64 and Linux x86_64 archives. [Release downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3)
+- The [v0.3.3 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3) provides macOS arm64 and Linux x86_64 archives. Free Core and Pro use the same binary.
+
+For a live PPS request, preview it first with `--dry-run`. Check `data.active` in `pdprobe license status --json`. If the user has a key, ask them to supply `PDPROBE_LICENSE_KEY` privately to `pdprobe license activate --json` under the account running the MCP server. Check status again. Never ask for the key in chat or store it in the client config.
 
 ## Compare charger labels offline
 
@@ -56,12 +58,12 @@ For a cable or port-sharing question, use the exact model number on the charger.
    ```bash
    pdprobe trigger --device km003c --sim --voltage-mv 9000 --mode pps --dry-run --json
    ```
-5. **Apply a live trigger with snapshot and 5V auto-revert** (Interactive fixed SPR `5–20V` is Free Core; PPS/EPR or non-TTY `--yes` requires Pro or `-DOSS_EDITION`):
+5. **Apply a live trigger only after the user approves the meter and voltage.** Interactive fixed SPR (`5–20V`, up to 100 W) is free. PPS, EPR and scripted triggers require Pro.
    ```bash
    # Interactive fixed SPR (Free Core):
    pdprobe trigger --device km003c --voltage-mv 9000 --mode fixed
 
-   # Scripted PPS / EPR-AVS (Pro or -DOSS_EDITION):
+   # Scripted PPS (Pro)
    pdprobe trigger --device km003c --voltage-mv 9000 --current-ma 3000 --mode pps --confirm-timeout 15 --yes --json
    ```
    - Safety cap: defaults to `<= 20000 mV` and `<= 100000 mW`; pass `--allow-epr` to unlock >20V / >100W EPR.
@@ -82,7 +84,7 @@ pdprobe audit --device km003c --sim --json \
 
 ## Subcommands (All 7)
 - `probe`: Discover host USB-C ports and connected PD testers (`--fixture`, `--sim`, `--json`).
-- `audit`: Audit source PDOs, active contracts, and `diagnostics` bottlenecks (`--device host|km003c|fnb58|auto`, `--port`, `--include-serial`, `--fixture`, `--sim`, `--json`).
+- `audit` compares a charger label offline (`--charger`, optional `--at-mv`) or checks source PDOs, active contracts, and `diagnostics` bottlenecks (`--device host|km003c|fnb58|auto`, `--port`, `--include-serial`, `--fixture`, `--sim`, `--json`).
 - `telemetry`: Read live or fixture VBUS/IBUS/Power/D+/D-/CC/Temp samples + `summary` (`--device`, `--stream`, `--count`, `--interval-ms`, `--fixture`, `--sim`, `--json`).
 - `trigger`: Negotiate PD/PPS/EPR-AVS voltage/current with `lstat` snapshot and safe-5V rollback (`--voltage-mv`, `--current-ma`, `--mode fixed|pps|spr-avs|epr-avs|auto`, `--pdo-index 1..15`, `--confirm-timeout`, `--allow-epr`, `--experimental`, `--dry-run`, `--yes`, `--from-json`, `--fixture`, `--sim`, `--json`).
 - `reset`: Revert active trigger to safe 5V (always Free Core; `--device`, `--dry-run`, `--yes`, `--fixture`, `--sim`, `--json`).
@@ -99,7 +101,7 @@ pdprobe audit --device km003c --sim --json \
 | `probe_pd_devices` | Discover host USB-C ports and connected testers | Read-only (`fixture?`, `sim?`) |
 | `audit_pdos` | Compare labels offline (`charger`, `at_mv?`) or audit source PDOs and active contracts | Read-only (`device?`, `port?`, `include_serial?`, `fixture?`, `sim?`) |
 | `read_pd_telemetry` | Read bounded `1..1024` telemetry samples with `summary` | Read-only (`device?`, `count?`, `fixture?`, `sim?`) |
-| `trigger_pd_pps` | Negotiate PD/PPS/EPR-AVS voltage with safety caps | `dry_run: true`, `yes: false`, `allow_epr: false`, `experimental: false`; live MCP write (`dry_run: false`) requires Pro or `-DOSS_EDITION` |
+| `trigger_pd_pps` | Negotiate PD/PPS/EPR-AVS voltage with safety caps | `dry_run: true`, `yes: false`, `allow_epr: false`, `experimental: false`; live MCP write (`dry_run: false`) requires Pro |
 | `reset_pd_safe5v` | Revert active PD/PPS trigger to safe 5V | `dry_run: true`, `yes: false`; always Free Core |
 
 ## Exit Codes
@@ -108,7 +110,7 @@ pdprobe audit --device km003c --sim --json \
 - `2`: Usage / validation / PDO out-of-range / missing `--yes` in non-TTY / unknown flag or key
 - `3`: Hardware or capability unavailable (no device, Apple Silicon/Linux host trigger unsupported, FNB58 PDO table unsupported)
 - `4`: Permission / entitlement / `lstat` symlink check / kernel driver busy (on Linux, install `99-pdprobe.rules`)
-- `5`: Commercial Pro license missing, invalid, or expired (PPS/EPR, scripted `--yes`/`--from-json`, or live MCP `trigger_pd_pps`; never in `-DOSS_EDITION`, `--dry-run`, interactive fixed SPR `5–20V`, `probe`, `audit`, `telemetry`, or `reset`)
+- `5` means a live PPS, EPR, scripted or MCP trigger requires a valid Pro license. Offer a free `--dry-run` preview.
 - `130`: Interrupted (`SIGINT` / `SIGTERM`) after clean safe-5V rollback
 
 ## Environment & Honest Hardware Limits

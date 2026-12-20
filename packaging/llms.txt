@@ -9,6 +9,10 @@
 - **AI-Agent & MCP Contract**: `--describe` manifest, `--json` envelope (`schema_version: 1`), `--from-json -` composability, `--sim` & `--fixture` modes, exit codes (`0, 1, 2, 3, 4, 5, 130`), `SKILL.md` (`name: pdprobe`), `server.json` (`io.github.raydeoliveira/pdprobe`), and stdio JSON-RPC 2.0 `pdprobe mcp` (`2025-03-26`) with 6 annotated tools (`list_pd_profiles`, `probe_pd_devices`, `audit_pdos`, `read_pd_telemetry`, `trigger_pd_pps`, `reset_pd_safe5v`).
 
 ## Install & Licensing
-- Homebrew: `brew install raydeoliveira/tap/pdprobe` (`pdctl` symlink included) or `make release` / `make release OSS_EDITION=1`.
-- Free Core: `probe`, `audit` (with bottleneck `diagnostics`), `telemetry` (with `summary`), `reset`, `--dry-run`, `--describe`, `--version`, `--help`, read-only/dry-run `mcp`, and interactive fixed SPR (`5–20V`, `<=100W`) live triggers.
-- Commercial Pro ($29 one-time via Polar.sh: https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz, or `-DOSS_EDITION` offline build): programmable PPS/EPR-AVS live triggers, scripted `--yes`/`--from-json`, and live MCP `trigger_pd_pps` (`dry_run: false`).
+Install with `brew install raydeoliveira/tap/pdprobe` or use the [macOS arm64 or Linux x86_64 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3). Free Core and Pro use the same binary.
+
+A charger label is enough for a [free cable comparison](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#en/AD652G/20000). Free Core also includes `probe`, `audit`, `telemetry`, `reset`, `--dry-run`, read-only MCP tools and interactive fixed SPR triggers from 5 V to 20 V up to 100 W.
+
+[Pro costs $29 once](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) for live programmable PPS and EPR requests, scripted triggers (`--yes` or `--from-json`) and live MCP `trigger_pd_pps` calls. Preview the request first with `--dry-run` or `dry_run: true`.
+
+Check `data.active` in `pdprobe license status --json`. For activation, have the owner supply `PDPROBE_LICENSE_KEY` privately to `pdprobe license activate --json` under the account running pdprobe. Check status again. Keep keys out of chat and MCP settings.
