@@ -2,13 +2,13 @@
 
 [![raydeoliveira/pdprobe MCP server](https://glama.ai/mcp/servers/raydeoliveira/pdprobe/badges/score.svg)](https://glama.ai/mcp/servers/raydeoliveira/pdprobe)
 
-> **Product Hub:** [raymonddeoliveira.com/software#pdprobe](https://www.raymonddeoliveira.com/software#pdprobe) · **Buy pdprobe Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/pdprobe) · **Official MCP Registry:** [io.github.raydeoliveira/pdprobe](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/pdprobe) · **Free Core:** `brew install raydeoliveira/tap/pdprobe`
+> **Product Hub:** [raymonddeoliveira.com/software#pdprobe](https://www.raymonddeoliveira.com/software#pdprobe) · **Buy pdprobe Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=readme) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/pdprobe) · **Official MCP Registry:** [io.github.raydeoliveira/pdprobe](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/pdprobe) · **Free Core:** `brew install raydeoliveira/tap/pdprobe`
 
 On macOS and Linux, pdprobe reads USB-C Power Delivery contracts from the host and logs voltage and current from a Power-Z KM003C or FNIRSI FNB58. You can also compare six Samsung and Xiaomi charger labels offline. The comparison is free and works with no charger or meter connected.
 
 ## Compare a charger with a 3 A or 5 A cable
 
-Does a 5 A cable help if the second port is busy? [Compare 3 A and 5 A cables in your browser](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#en/AD652G/20000) or try the Xiaomi AD652G at 20 V below.
+Does a 5 A cable help if the second port is busy? [Compare 3 A and 5 A cables in your browser](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=github#en/AD652G/20000) or try the Xiaomi AD652G at 20 V below.
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -30,7 +30,7 @@ With USB-A in use, both cables give the same 45 W ceiling on USB-C. With USB-C a
 <details>
 <summary>Español · Comparar cables con el Samsung de 45 W de Perú</summary>
 
-[Compara los dos cables a 11 V en el navegador](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#es/EP-T4510XBEGCA/11000).
+[Compara los dos cables a 11 V en el navegador](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=github#es/EP-T4510XBEGCA/11000).
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -39,14 +39,14 @@ pdprobe audit --charger EP-T4510XBEGCA --at-mv 11000
 
 Busca la fila `pps`. A 11 V, el límite teórico es de 33 W con un cable de 3 A y de 44,55 W con uno de 5 A. Quita `--at-mv 11000` para ver los demás voltajes. La consulta es gratuita y usa la ficha técnica. No mide la potencia que recibe el teléfono.
 
-Para automatizar solicitudes de voltaje con un medidor compatible, [pdprobe Pro cuesta 29 USD en un solo pago](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz).
+Para automatizar solicitudes de voltaje con un medidor compatible, [pdprobe Pro cuesta 29 USD en un solo pago](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=readme).
 
 </details>
 
 <details>
 <summary>Português do Brasil · Conferir a corrente do Samsung de 25 W em duas tensões</summary>
 
-Compare no navegador a corrente a [5,90 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR/EP-T2510NBPGBR/5900) e a [5,92 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#pt-BR/EP-T2510NBPGBR/5920).
+Compare no navegador a corrente a [5,90 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=github#pt-BR/EP-T2510NBPGBR/5900) e a [5,92 V](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=github#pt-BR/EP-T2510NBPGBR/5920).
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -56,14 +56,14 @@ pdprobe audit --charger EP-T2510NBPGBR --at-mv 5920
 
 Na linha `pps`, compare a corrente máxima. A faixa de 3 A vai até 5,90 V. A 5,92 V, o limite cai para 2,25 A. Um cabo de 5 A não muda esse limite. A consulta gratuita usa a ficha técnica e não mede a carga do celular.
 
-Para automatizar pedidos de tensão com um medidor compatível, [o pdprobe Pro custa US$ 29 em pagamento único](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz).
+Para automatizar pedidos de tensão com um medidor compatível, [o pdprobe Pro custa US$ 29 em pagamento único](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=readme).
 
 </details>
 
 <details>
 <summary>العربية · مقارنة كابلين مع شاحن سامسونج بقدرة 45 واط في الخليج</summary>
 
-[قارن بين الكابلين عند جهد 11 فولت في المتصفح](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#ar/EP-T4510XBEGAE/11000).
+[قارن بين الكابلين عند جهد 11 فولت في المتصفح](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=github#ar/EP-T4510XBEGAE/11000).
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -72,14 +72,14 @@ pdprobe audit --charger EP-T4510XBEGAE --at-mv 11000
 
 في صف `pps` عند جهد 11 فولت، يبلغ الحد النظري 33 واط مع كابل 3 أمبير و44.55 واط مع كابل 5 أمبير. احذف `--at-mv 11000` لعرض بقية نطاقات الجهد. هذه المقارنة مجانية وتعتمد على مواصفات الشاحن ولا تقيس القدرة التي يتلقاها الهاتف.
 
-لأتمتة طلبات الجهد باستخدام جهاز قياس متوافق، يمكنك [شراء pdprobe Pro مقابل 29 دولارًا أمريكيًا تُدفع مرة واحدة](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz).
+لأتمتة طلبات الجهد باستخدام جهاز قياس متوافق، يمكنك [شراء pdprobe Pro مقابل 29 دولارًا أمريكيًا تُدفع مرة واحدة](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=readme).
 
 </details>
 
 <details>
 <summary>简体中文 · 查看小米 AD652G 双口同时使用时的功率上限</summary>
 
-[在浏览器中查看 20 V 时单口和双口的功率上限](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#zh-CN/AD652G/20000)。
+[在浏览器中查看 20 V 时单口和双口的功率上限](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=github#zh-CN/AD652G/20000)。
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -88,14 +88,14 @@ pdprobe audit --charger AD652G --at-mv 20000
 
 看两行最右侧的数值。电压为 20 V 时，单用 USB-C 口，3 A 线和 5 A 线对应的功率上限分别为 60 W 和 65 W。同时使用 USB-A 口时，换哪种线，USB-C 口的上限都是 45 W。此功能免费，结果按厂商规格计算，不能代表手机实际充电功率。
 
-如需配合兼容的测试仪自动请求电压，可[一次性支付 29 美元购买 pdprobe Pro](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz)。
+如需配合兼容的测试仪自动请求电压，可[一次性支付 29 美元购买 pdprobe Pro](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=readme)。
 
 </details>
 
 <details>
 <summary>Français · Comparer deux câbles avec le chargeur Samsung 45 W vendu en Afrique</summary>
 
-Vérifiez la référence sur le chargeur. Pour le modèle EP-T4510XBEGWW, [comparez les deux câbles à 11 V dans votre navigateur](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#fr/EP-T4510XBEGWW/11000).
+Vérifiez la référence sur le chargeur. Pour le modèle EP-T4510XBEGWW, [comparez les deux câbles à 11 V dans votre navigateur](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html?src=github#fr/EP-T4510XBEGWW/11000).
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -181,7 +181,7 @@ PDOs and the active RDO are shown only for a port that IOPort reports `Connectio
 | Unattended / scripted trigger automation (`--yes`, `--from-json -`) | — | Included |
 | Live AI-agent MCP hardware writes (`trigger_pd_pps` with `dry_run: false`) | — | Included |
 
-Commercial Pro licenses are one-time perpetual via [Polar.sh](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) (3 personal machines, 14-day offline grace cache at `$XDG_CONFIG_HOME/pdprobe/license.json`). The `pdprobe license` commands call the system `curl`; where it is missing they answer `CURL_SPAWN_FAILED`. Nothing else in pdprobe uses the network.
+Commercial Pro licenses are one-time perpetual via [Polar.sh](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=readme) (3 personal machines, 14-day offline grace cache at `$XDG_CONFIG_HOME/pdprobe/license.json`). The `pdprobe license` commands call the system `curl`; where it is missing they answer `CURL_SPAWN_FAILED`. Nothing else in pdprobe uses the network.
 
 ## Install & Uninstall
 
@@ -221,7 +221,7 @@ Download `pdprobe-0.3.3-macos-arm64.mcpb` from [GitHub Releases](https://github.
 
 ### Activate Pro on your existing installation
 
-Already using the free version? Keep it installed. The [macOS arm64 and Linux x86_64 downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3) work with the same [Pro license ($29 once)](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz). You can check a charger label or preview a voltage request without a key.
+Already using the free version? Keep it installed. The [macOS arm64 and Linux x86_64 downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3) work with the same [Pro license ($29 once)](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=readme). You can check a charger label or preview a voltage request without a key.
 
 For live PPS requests or scripted triggers, have your password manager supply `PDPROBE_LICENSE_KEY` to the first command. Run both commands as the account that runs pdprobe. Keep the key out of chat and MCP settings.
 
