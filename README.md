@@ -4,13 +4,103 @@
 
 > **Product Hub:** [raymonddeoliveira.com/software#pdprobe](https://www.raymonddeoliveira.com/software#pdprobe) · **Buy pdprobe Pro ($29):** [Polar Checkout](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz) · **Verified MCP:** [Glama](https://glama.ai/mcp/servers/raydeoliveira/pdprobe) · **Official MCP Registry:** [io.github.raydeoliveira/pdprobe](https://registry.modelcontextprotocol.io/v0.1/servers?search=raydeoliveira/pdprobe) · **Free Core:** `brew install raydeoliveira/tap/pdprobe`
 
-Audits USB-C Power Delivery Objects (PDOs) with charger/cable bottleneck diagnostics, reads live VBUS/IBUS/Power/CC/D+/D-/Temp telemetry with session summaries, and triggers PD/PPS/EPR-AVS voltages on macOS (Apple Silicon IOKit, `arm64`/`x86_64`) and Linux (`sysfs`, `hidraw`, `usbfs`, `/dev/ttyACM*`) from a **269,072-byte (~263 KB)** C17 binary, `libpdprobe.a` static library (**374,520 bytes / ~366 KB**), and stdio JSON-RPC 2.0 MCP server (`pdctl` symlink alias included).
+On macOS and Linux, pdprobe reads USB-C Power Delivery contracts from the host and logs voltage and current from a Power-Z KM003C or FNIRSI FNB58. You can also compare six Samsung and Xiaomi charger labels offline. The comparison is free and works with no charger or meter connected.
 
-Measured on macOS `27.3` (`Mac16,6`, `arm64`, `clang`): `pdprobe --version` cold-start latency is **4.65 ms min / 5.40 ms median** with zero external runtime dependencies (`IOKit` + `CoreFoundation` on macOS; `sysfs`, `hidraw`, `usbfs`, and POSIX libc on Linux).
+## Compare a charger with a 3 A or 5 A cable
 
-## 5-Second Start (No Dongle Required)
+Does a 5 A cable help if the second port is busy? Try the Xiaomi AD652G at 20 V.
 
-Plug any USB-C charger or hub into your Mac or Linux laptop and diagnose why you're getting 65W or 93W instead of 140W:
+```bash
+brew install raydeoliveira/tap/pdprobe
+pdprobe audit --charger AD652G --at-mv 20000
+pdprobe audit --charger AD652G --at-mv 20000 --json
+```
+
+```text
+Xiaomi AD652G | USB-C label limits, offline
+  Ports in use   Kind    Voltage   Current   3A cable  5A cable
+  USB-C alone    listed 20000 mV  3250 mA  60000 mW  65000 mW
+  USB-C + USB-A  listed 20000 mV  2250 mA  45000 mW  45000 mW
+Calculated ceilings only. Actual charging depends on device, cable and protocol.
+https://www.mi.com/uk/product/xiaomi-65w-gan-charger-type-a-type-c-uk/specs/
+```
+
+With USB-A in use, both cables give the same 45 W ceiling on USB-C. With USB-C alone, the 3 A cable limits the calculation to 60 W and the 5 A cable allows the full 65 W rating. To check what a connected laptop actually negotiated, run `pdprobe audit --device host`.
+
+<details>
+<summary>Español · Comparar cables con el Samsung de 45 W de Perú</summary>
+
+```bash
+brew install raydeoliveira/tap/pdprobe
+pdprobe audit --charger EP-T4510XBEGCA --at-mv 11000
+```
+
+Busca la fila `pps`. A 11 V, el límite teórico es de 33 W con un cable de 3 A y de 44,55 W con uno de 5 A. Quita `--at-mv 11000` para ver los demás voltajes. La consulta es gratuita y usa la ficha técnica. No mide la potencia que recibe el teléfono.
+
+Para automatizar solicitudes de voltaje con un medidor compatible, [pdprobe Pro cuesta 29 USD en un solo pago](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz).
+
+</details>
+
+<details>
+<summary>Português do Brasil · Conferir a corrente do Samsung de 25 W em duas tensões</summary>
+
+```bash
+brew install raydeoliveira/tap/pdprobe
+pdprobe audit --charger EP-T2510NBPGBR --at-mv 5900
+pdprobe audit --charger EP-T2510NBPGBR --at-mv 5920
+```
+
+Na linha `pps`, compare a corrente máxima. A faixa de 3 A vai até 5,90 V. A 5,92 V, o limite cai para 2,25 A. Um cabo de 5 A não muda esse limite. A consulta gratuita usa a ficha técnica e não mede a carga do celular.
+
+Para automatizar pedidos de tensão com um medidor compatível, [o pdprobe Pro custa US$ 29 em pagamento único](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz).
+
+</details>
+
+<details>
+<summary>العربية · مقارنة كابلين مع شاحن سامسونج بقدرة 45 واط في الخليج</summary>
+
+```bash
+brew install raydeoliveira/tap/pdprobe
+pdprobe audit --charger EP-T4510XBEGAE --at-mv 11000
+```
+
+في صف `pps` عند جهد 11 فولت، يبلغ الحد النظري 33 واط مع كابل 3 أمبير و44.55 واط مع كابل 5 أمبير. احذف `--at-mv 11000` لعرض بقية نطاقات الجهد. هذه المقارنة مجانية وتعتمد على مواصفات الشاحن ولا تقيس القدرة التي يتلقاها الهاتف.
+
+لأتمتة طلبات الجهد باستخدام جهاز قياس متوافق، يمكنك [شراء pdprobe Pro مقابل 29 دولارًا أمريكيًا تُدفع مرة واحدة](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz).
+
+</details>
+
+<details>
+<summary>简体中文 · 查看小米 AD652G 双口同时使用时的功率上限</summary>
+
+```bash
+brew install raydeoliveira/tap/pdprobe
+pdprobe audit --charger AD652G --at-mv 20000
+```
+
+看两行最右侧的数值。电压为 20 V 时，单用 USB-C 口，3 A 线和 5 A 线对应的功率上限分别为 60 W 和 65 W。同时使用 USB-A 口时，换哪种线，USB-C 口的上限都是 45 W。此功能免费，结果按厂商规格计算，不能代表手机实际充电功率。
+
+如需配合兼容的测试仪自动请求电压，可[一次性支付 29 美元购买 pdprobe Pro](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz)。
+
+</details>
+
+### Choose the exact model on the label
+
+| Manufacturer specifications | USB-C outputs shown |
+|---|---|
+| Xiaomi [AD652G, UK](https://www.mi.com/uk/product/xiaomi-65w-gan-charger-type-a-type-c-uk/specs/) and [AD65GEU](https://www.mi.com/global/product/mi-65w-fast-charger-with-gan-tech/specs/) | Listed voltage and current pairs. AD652G shows both port configurations. |
+| Samsung [EP-T2510NBPGBR, Brazil](https://www.samsung.com/br/mobile-accessories/25w-power-adapter-black-ep-t2510nbpgbr/) | 25 W model with two overlapping PPS ranges |
+| Samsung [EP-T4510XBEGCA, Peru](https://www.samsung.com/pe/mobile-accessories/45w-power-adapter-black-ep-t4510xbegca/), [EP-T4510XBEGAE, Gulf](https://www.samsung.com/ae/mobile-accessories/45w-power-adapter-black-ep-t4510xbegae/) and [EP-T4510XBEGWW, Africa](https://www.samsung.com/africa_en/business/mobile-accessories/45w-power-adapter-ep-t4510xbegww/) | 45 W models with three overlapping PPS ranges |
+
+Omit `--at-mv` to see every rating, with power calculated at the top of each range. To compare at a specific voltage, enter 3300 to 21000 mV in 20 mV steps. Where PPS ranges overlap, the report shows the highest listed PPS current at that voltage. Fixed and PPS rows are separate alternatives.
+
+The calculation multiplies voltage by the lower of the listed current and the cable rating. It uses no hardware. It cannot establish a PD contract, proprietary protocol support, actual charging speed or safe operation. The Xiaomi `listed` rows make no protocol assumption. No physical charger was tested for this comparison.
+
+On macOS 27.3 (arm64, clang), the stripped C17 executable measured 285,552 bytes and `libpdprobe.a` measured 383,656 bytes. The AD652G JSON command above took a median of 5.25 ms over 31 local runs, including process startup.
+
+## Check a connected laptop
+
+Plug a USB-C charger or hub into a Mac or Linux laptop and check the host's active contract.
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
@@ -51,7 +141,7 @@ PDOs and the active RDO are shown only for a port that IOPort reports `Connectio
 
 ### Honest Limitations & Hardware Testing Callout
 
-- **Physical Analyzer Verification**: Live Apple Silicon IOKit auditing (`Mac16,6`) and 124 E2E (Tiers 1–5) + ASan/UBSan C unit tests pass on the host. Physical Power-Z KM003C and FNIRSI FNB58 hardware were not attached during automated CI; their binary packet codecs, CRC-8, telemetry streaming, and 5V rollback are verified against deterministic fixtures, `--sim`, and PTY/sysfs harnesses.
+- **Physical Analyzer Verification**: Live Apple Silicon IOKit auditing (`Mac16,6`) and 128 E2E (Tiers 1–5) + ASan/UBSan C unit tests pass on the host. Physical Power-Z KM003C and FNIRSI FNB58 hardware were not attached during automated CI; their binary packet codecs, CRC-8, telemetry streaming, and 5V rollback are verified against deterministic fixtures, `--sim`, and PTY/sysfs harnesses.
 - **Hardware Compatibility Reports**: Have a KM003C, FNB58, or multi-port GaN charger? Paste `pdprobe probe --json` and `pdprobe audit` outputs in [GitHub Discussions](https://github.com/raydeoliveira/pdprobe/discussions) so we can expand the verified hardware table.
 - **No Read-Only Host Triggering**: macOS `IOKit` and Linux `sysfs` do not permit arbitrary sink voltage negotiation from userspace (`pdprobe trigger --device host` returns `HOST_READ_ONLY`, exit `3`).
 - **No FNB58 PDO Table**: FNB58 HID reports expose live telemetry (`0x04`) and experimental `0x85`/`0x86` trigger writes, not Source PDO tables (`pdprobe audit --device fnb58` returns `CAPABILITY_UNSUPPORTED`, exit `3`).
@@ -82,19 +172,19 @@ brew install raydeoliveira/tap/pdprobe
 ### Linux x86_64 Direct Tarball + Rootless udev Rules
 
 ```bash
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.1/pdprobe-0.3.1-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.1/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.2/pdprobe-0.3.2-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.2/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf pdprobe-0.3.1-linux-x86_64.tar.gz
-sudo install -m 0755 pdprobe-0.3.1-linux-x86_64/pdprobe /usr/local/bin/pdprobe
+tar -xzf pdprobe-0.3.2-linux-x86_64.tar.gz
+sudo install -m 0755 pdprobe-0.3.2-linux-x86_64/pdprobe /usr/local/bin/pdprobe
 sudo ln -sf pdprobe /usr/local/bin/pdctl
-sudo install -m 0644 pdprobe-0.3.1-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
+sudo install -m 0644 pdprobe-0.3.2-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
 ### One-Click MCP Bundle & Client Config (Claude / Cursor / Codex)
 
-Download `pdprobe-0.3.1-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.1), or point any MCP client at `pdprobe` installed on your `$PATH`:
+Download `pdprobe-0.3.2-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.2), or point any MCP client at `pdprobe` installed on your `$PATH`:
 
 ```json
 {
@@ -192,7 +282,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion
 | `5` | Commercial Pro license missing, invalid, or expired (PPS/EPR, scripted `--yes`/`--from-json`, or live `trigger_pd_pps` with `dry_run: false`) |
 | `130` | Interrupted (`SIGINT` / `SIGTERM`) after clean safe-5V rollback |
 
-Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.3.1"`).
+Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.3.2"`).
 
 ## License & Support
 

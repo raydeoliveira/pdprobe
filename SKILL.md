@@ -1,7 +1,7 @@
 ---
 name: pdprobe
 description: >-
-  Audits USB-C Power Delivery Objects (PDOs) with bottleneck diagnostics, reads live
+  Compares Samsung and Xiaomi USB-C charger ratings offline. Audits USB-C Power Delivery Objects (PDOs) with bottleneck diagnostics, reads live
   VBUS/IBUS/Power/CC/D+/D-/Temp telemetry with session summaries, and triggers PD/PPS/EPR-AVS
   voltages with safe-5V rollback across Apple Silicon IOKit (read-only), Linux
   sysfs/hidraw/usbfs, Power-Z KM003C, and FNIRSI FNB58. Exposes --describe, --json
@@ -24,7 +24,15 @@ pdprobe --help
 ## Free Core vs. Commercial Pro Boundary
 - **Free Core**: `probe`, `audit` (with `diagnostics` bottleneck analysis), `telemetry` (with `summary` min/avg/max/mWh), `reset`, `--dry-run`, `--describe`, `--version`, `--help`, read-only/`dry_run: true` MCP tools, and interactive TTY fixed SPR live triggers (`5V–20V`, `<=100W`, no `--yes`/`--from-json`).
 - **Pro ($29 one-time)**: Programmable PPS (`20 mV` stepping) & EPR-AVS (`>20V` / `<=240W`) live triggers, unattended `--yes` / `--from-json -` scripting, and live MCP `trigger_pd_pps` calls (`dry_run: false`). Exit `5` hints include the Polar.sh checkout URL (`https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz`).
-- The public v0.3.1 release provides macOS arm64 and Linux x86_64 archives. [Release downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.1)
+- The public v0.3.2 release provides macOS arm64 and Linux x86_64 archives. [Release downloads](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.2)
+
+## Compare charger labels offline
+
+For a cable or port-sharing question, use the exact model number on the charger. Run `pdprobe audit --charger AD652G --at-mv 20000 --json` or call `audit_pdos` with `{"charger":"AD652G","at_mv":20000}`. Omit all live device, fixture and simulation fields.
+
+- Check `data.source` for `manufacturer_label` and cite `data.source_url`. Read `data.ratings` as alternatives. A count of zero means the manufacturer lists no matching output.
+- Compare `ceiling_3a_mw` and `ceiling_5a_mw` separately for each `usb_a_in_use` state. Omit `at_mv` for all rows at their upper endpoints. Use 3300–21000 mV in 20 mV steps to filter.
+- Treat all values as calculated limits. A label cannot establish a PD contract, proprietary protocol support, measured power or safety. Never send a label report to `trigger`. The CLI rejects it with `FROM_JSON_LABEL` (exit 2).
 
 ## Safe Read-Only & Trigger Workflow
 
@@ -66,7 +74,7 @@ pdprobe --help
 
 ## UNIX Composability (`--from-json -`)
 
-Pipe an upstream `audit --json` envelope directly into `trigger` (`ok: false` fails closed with exit `2`; explicit CLI flags override piped JSON):
+Pipe a live or simulated device's `audit --json` envelope directly into `trigger` (`ok: false` fails closed with exit `2`; explicit CLI flags override piped JSON):
 ```bash
 pdprobe audit --device km003c --sim --json \
   | pdprobe trigger --from-json - --device km003c --sim --voltage-mv 9000 --dry-run --json
@@ -89,7 +97,7 @@ pdprobe audit --device km003c --sim --json \
 |---|---|---|
 | `list_pd_profiles` | List supported devices, voltage/power caps, and honest limits | Read-only (`{}`) |
 | `probe_pd_devices` | Discover host USB-C ports and connected testers | Read-only (`fixture?`, `sim?`) |
-| `audit_pdos` | Audit source PDOs, active contracts, and `diagnostics` | Read-only (`device?`, `port?`, `include_serial?`, `fixture?`, `sim?`) |
+| `audit_pdos` | Compare labels offline (`charger`, `at_mv?`) or audit source PDOs and active contracts | Read-only (`device?`, `port?`, `include_serial?`, `fixture?`, `sim?`) |
 | `read_pd_telemetry` | Read bounded `1..1024` telemetry samples with `summary` | Read-only (`device?`, `count?`, `fixture?`, `sim?`) |
 | `trigger_pd_pps` | Negotiate PD/PPS/EPR-AVS voltage with safety caps | `dry_run: true`, `yes: false`, `allow_epr: false`, `experimental: false`; live MCP write (`dry_run: false`) requires Pro or `-DOSS_EDITION` |
 | `reset_pd_safe5v` | Revert active PD/PPS trigger to safe 5V | `dry_run: true`, `yes: false`; always Free Core |

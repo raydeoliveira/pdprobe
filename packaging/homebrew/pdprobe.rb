@@ -1,20 +1,20 @@
 class Pdprobe < Formula
   desc "Read USB-C Power Delivery profiles from KM003C and FNB58 meters"
   homepage "https://www.raymonddeoliveira.com/software#pdprobe"
-  version "0.3.1"
+  version "0.3.2"
   license :cannot_represent
 
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.1/pdprobe-0.3.1-macos-arm64.tar.gz"
-    sha256 "2db9a90bbc60022e1b9674f843758552e719b7897f51d263fe74d118201cfce9"
+    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.2/pdprobe-0.3.2-macos-arm64.tar.gz"
+    sha256 "9b273164ad090fd7486b8f41ee698680ba98d369cf30b4733e1a5c889f619228"
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.1/pdprobe-0.3.1-linux-x86_64.tar.gz"
-    sha256 "994a2cfafb7d19415a16b8808d9eaa4820b78f3da1d1319d1aa8fdb8cb376f8f"
+    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.2/pdprobe-0.3.2-linux-x86_64.tar.gz"
+    sha256 "e793fcac69084e36428ad55dc03beb3db8f9e932d1b55c17603fe1d9c66b919d"
   end
 
   def install
@@ -27,8 +27,11 @@ class Pdprobe < Formula
   end
 
   test do
-    assert_match "pdprobe 0.3.1", shell_output("#{bin}/pdprobe --version")
-    assert_match "pdprobe 0.3.1", shell_output("#{bin}/pdctl --version")
+    assert_match "pdprobe 0.3.2", shell_output("#{bin}/pdprobe --version")
+    assert_match "pdprobe 0.3.2", shell_output("#{bin}/pdctl --version")
+    labels = shell_output("#{bin}/pdprobe audit --charger AD652G --at-mv 20000 --json")
+    assert_match "\"ceiling_5a_mw\":65000", labels
+    assert_match "\"ceiling_5a_mw\":45000", labels
     describe_json = shell_output("#{bin}/pdprobe --describe")
     assert_match "\"schema_version\":1", describe_json
     assert_match "\"km003c\"", shell_output("#{bin}/pdprobe probe --sim --json")

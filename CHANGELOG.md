@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2
+
+- Compare 3 A and 5 A cable limits for six Xiaomi and Samsung USB-C chargers with `pdprobe audit --charger AD652G --at-mv 20000`. Check how sharing a port changes the AD652G rating or compare Samsung PPS ranges at a specific voltage.
+- Call `audit_pdos` with `charger` and optional `at_mv` for the same offline calculation. Each report links to the manufacturer. The CLI rejects label reports as trigger input.
+- Try the examples in English, Spanish, Brazilian Portuguese, Arabic or Simplified Chinese. They use published specifications and require no hardware or license.
+
 ## 0.3.1
 
 - **MCP `2025-03-26` Tool Metadata & Annotations**: Upgraded `pdprobe mcp` to `protocolVersion: "2025-03-26"`, added full MCP `annotations` (`title`, `readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`) on all 6 tools, added `description` and `examples` metadata to every schema parameter, and enriched tool descriptions with return-shape, safety-cap, Pro-license, and error behavior disclosures.
