@@ -8,7 +8,7 @@ On macOS and Linux, pdprobe reads USB-C Power Delivery contracts from the host a
 
 ## Compare a charger with a 3 A or 5 A cable
 
-Does a 5 A cable help if the second port is busy? Try the Xiaomi AD652G at 20 V.
+Does a 5 A cable help if the second port is busy? [Compare 3 A and 5 A cables in your browser](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#en/AD652G/20000) or try the Xiaomi AD652G at 20 V below.
 
 ```bash
 brew install raydeoliveira/tap/pdprobe
