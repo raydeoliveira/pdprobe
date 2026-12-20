@@ -96,7 +96,7 @@ Omit `--at-mv` to see every rating, with power calculated at the top of each ran
 
 The calculation multiplies voltage by the lower of the listed current and the cable rating. It uses no hardware. It cannot establish a PD contract, proprietary protocol support, actual charging speed or safe operation. The Xiaomi `listed` rows make no protocol assumption. No physical charger was tested for this comparison.
 
-On macOS 27.3 (arm64, clang), the stripped C17 executable measured 285,552 bytes and `libpdprobe.a` measured 383,656 bytes. The AD652G JSON command above took a median of 5.25 ms over 31 local runs, including process startup.
+On macOS 27.3 (arm64, clang), the stripped C17 executable measured 285,552 bytes and `libpdprobe.a` measured 385,152 bytes. The AD652G JSON command above took a median of 9.78 ms over 31 local runs, including process startup.
 
 ## Check a connected laptop
 
@@ -172,19 +172,19 @@ brew install raydeoliveira/tap/pdprobe
 ### Linux x86_64 Direct Tarball + Rootless udev Rules
 
 ```bash
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.2/pdprobe-0.3.2-linux-x86_64.tar.gz
-curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.2/SHA256SUMS.txt
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.3/pdprobe-0.3.3-linux-x86_64.tar.gz
+curl -fLO https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.3/SHA256SUMS.txt
 sha256sum --ignore-missing -c SHA256SUMS.txt
-tar -xzf pdprobe-0.3.2-linux-x86_64.tar.gz
-sudo install -m 0755 pdprobe-0.3.2-linux-x86_64/pdprobe /usr/local/bin/pdprobe
+tar -xzf pdprobe-0.3.3-linux-x86_64.tar.gz
+sudo install -m 0755 pdprobe-0.3.3-linux-x86_64/pdprobe /usr/local/bin/pdprobe
 sudo ln -sf pdprobe /usr/local/bin/pdctl
-sudo install -m 0644 pdprobe-0.3.2-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
+sudo install -m 0644 pdprobe-0.3.3-linux-x86_64/99-pdprobe.rules /etc/udev/rules.d/99-pdprobe.rules
 sudo udevadm control --reload-rules && sudo udevadm trigger
 ```
 
 ### One-Click MCP Bundle & Client Config (Claude / Cursor / Codex)
 
-Download `pdprobe-0.3.2-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.2), or point any MCP client at `pdprobe` installed on your `$PATH`:
+Download `pdprobe-0.3.3-macos-arm64.mcpb` from [GitHub Releases](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3), or point any MCP client at `pdprobe` installed on your `$PATH`:
 
 ```json
 {
@@ -282,7 +282,7 @@ printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion
 | `5` | Commercial Pro license missing, invalid, or expired (PPS/EPR, scripted `--yes`/`--from-json`, or live `trigger_pd_pps` with `dry_run: false`) |
 | `130` | Interrupted (`SIGINT` / `SIGTERM`) after clean safe-5V rollback |
 
-Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.3.2"`).
+Run `pdprobe --help` for the full option summary and `pdprobe --describe` for the machine-readable JSON manifest (`version: "0.3.3"`).
 
 ## License & Support
 
