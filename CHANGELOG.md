@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5
+
+- On Linux, `pdprobe audit --device host --json` now reads POWER-Z KM003C bus voltage from `in0_input` (VBUS). The previous channel, `in1_input`, reports VCC1.
+
 ## 0.3.4
 
 - Pro links in the CLI now tell Polar that checkout started in PDProbe. The link contains no device readings or license key. Run `pdprobe license status --json` to see the link on a free installation.

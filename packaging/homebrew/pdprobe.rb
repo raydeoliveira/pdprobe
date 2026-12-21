@@ -1,20 +1,20 @@
 class Pdprobe < Formula
   desc "Compare USB-C cable ratings and read KM003C or FNB58 meter data"
   homepage "https://www.raymonddeoliveira.com/software/pdprobe?src=homebrew"
-  version "0.3.4"
+  version "0.3.5"
   license :cannot_represent
 
   on_macos do
     depends_on arch: :arm64
     depends_on macos: :sonoma
-    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.4/pdprobe-0.3.4-macos-arm64.tar.gz"
-    sha256 "4dc93559d36b09f9c4918be020f53130113cd1620fc3fa7ebf326aea092753df"
+    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.5/pdprobe-0.3.5-macos-arm64.tar.gz"
+    sha256 "e728cb9ece34409672e4840e9e0ab9b041b62d91d9e5e16f290208893b7fba65"
   end
 
   on_linux do
     depends_on arch: :x86_64
-    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.4/pdprobe-0.3.4-linux-x86_64.tar.gz"
-    sha256 "d38964073eb9262413f85bfe1b7a6e46b778366abf67b0c35224c6c952028c52"
+    url "https://github.com/raydeoliveira/pdprobe/releases/download/v0.3.5/pdprobe-0.3.5-linux-x86_64.tar.gz"
+    sha256 "23118d6db6b2a2ccb8db107d7c6f4ec0cab7cc7522e7aab13d7308e837ad04c0"
   end
 
   def install
@@ -38,8 +38,8 @@ class Pdprobe < Formula
   end
 
   test do
-    assert_match "pdprobe 0.3.4", shell_output("#{bin}/pdprobe --version")
-    assert_match "pdprobe 0.3.4", shell_output("#{bin}/pdctl --version")
+    assert_match "pdprobe 0.3.5", shell_output("#{bin}/pdprobe --version")
+    assert_match "pdprobe 0.3.5", shell_output("#{bin}/pdctl --version")
     labels = shell_output("#{bin}/pdprobe audit --charger AD652G --at-mv 20000 --json")
     assert_match "\"ceiling_3a_mw\":60000", labels
     assert_match "\"ceiling_3a_mw\":45000", labels

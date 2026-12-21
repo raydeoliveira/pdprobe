@@ -24,7 +24,7 @@ pdprobe --help
 ## Free Core vs. Commercial Pro Boundary
 - **Free Core**: `probe`, `audit` (with `diagnostics` bottleneck analysis), `telemetry` (with `summary` min/avg/max/mWh), `reset`, `--dry-run`, `--describe`, `--version`, `--help`, read-only/`dry_run: true` MCP tools, and interactive TTY fixed SPR live triggers (`5V–20V`, `<=100W`, no `--yes`/`--from-json`).
 - **Pro ($29 one-time)**: Programmable PPS (`20 mV` stepping) & EPR-AVS (`>20V` / `<=240W`) live triggers, unattended `--yes` / `--from-json -` scripting, and live MCP `trigger_pd_pps` calls (`dry_run: false`). Exit `5` hints include the Polar.sh checkout URL (`https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=skill&utm_term=en`).
-- The [v0.3.4 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.4) provides macOS arm64 and Linux x86_64 archives. Free Core and Pro use the same binary.
+- The [v0.3.5 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.5) provides macOS arm64 and Linux x86_64 archives. Free Core and Pro use the same binary.
 
 For a live PPS request, preview it first with `--dry-run`. Check `data.active` in `pdprobe license status --json`. If the user has a key, ask them to supply `PDPROBE_LICENSE_KEY` privately to `pdprobe license activate --json` under the account running the MCP server. Check status again. Never ask for the key in chat or store it in the client config.
 
@@ -117,4 +117,4 @@ pdprobe audit --device km003c --sim --json \
 - **Host Ports (`host`)**: Apple Silicon `IOKit` (`Mac16,6` verified) and Linux `sysfs` are strictly read-only (`trigger` / `reset` exit `3`). `SerialString` is redacted unless `--include-serial` is passed.
 - **FNIRSI FNB58 (`fnb58`)**: Supports `0x04` 64-byte HID CRC-8 telemetry and `--experimental` `0x85`/`0x86` trigger; does not expose Source PDO tables (`audit` exits `3`).
 - **Simulation & Fixtures**: `--sim` and `--fixture <path>` auto-detect `{`-prefixed JSON scenarios, 64B `0xAA` FNB58 HID binary dumps, and `0x41` KM003C `PutData` binary dumps.
-- **State Paths**: License cache `$XDG_CONFIG_HOME/pdprobe/license.json` (`0600`), snapshots `$XDG_STATE_HOME/pdprobe/snapshot.json` (`0600`, `lstat`-guarded), env vars `PDPROBE_LICENSE_KEY`, `PDPROBE_POLAR_API_URL`.
+- **State Paths**: License cache `$XDG_CONFIG_HOME/pdprobe/license.json` (`0600`), snapshots `$XDG_STATE_HOME/pdprobe/snapshot.json` (`0600`, `lstat`-guarded), license key `PDPROBE_LICENSE_KEY`.

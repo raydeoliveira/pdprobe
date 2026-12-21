@@ -9,7 +9,7 @@
 - **AI-Agent & MCP Contract**: `--describe` manifest, `--json` envelope (`schema_version: 1`), `--from-json -` composability, `--sim` & `--fixture` modes, exit codes (`0, 1, 2, 3, 4, 5, 130`), `SKILL.md` (`name: pdprobe`), `server.json` (`io.github.raydeoliveira/pdprobe`), and stdio JSON-RPC 2.0 `pdprobe mcp` (`2025-03-26`) with 6 annotated tools (`list_pd_profiles`, `probe_pd_devices`, `audit_pdos`, `read_pd_telemetry`, `trigger_pd_pps`, `reset_pd_safe5v`).
 
 ## Install & Licensing
-Install with `brew install raydeoliveira/tap/pdprobe` or use the [macOS arm64 or Linux x86_64 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.4). Free Core and Pro use the same binary.
+Install with `brew install raydeoliveira/tap/pdprobe` or use the [macOS arm64 or Linux x86_64 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.5). Free Core and Pro use the same binary.
 
 A charger label is enough for a [free cable comparison](https://raydeoliveira.github.io/scoop-hardware/pdprobe.html#en/AD652G/20000). Free Core also includes `probe`, `audit`, `telemetry`, `reset`, `--dry-run`, read-only MCP tools and interactive fixed SPR triggers from 5 V to 20 V up to 100 W.
 
