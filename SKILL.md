@@ -24,7 +24,7 @@ pdprobe --help
 ## Free Core vs. Commercial Pro Boundary
 - **Free Core**: `probe`, `audit` (with `diagnostics` bottleneck analysis), `telemetry` (with `summary` min/avg/max/mWh), `reset`, `--dry-run`, `--describe`, `--version`, `--help`, read-only/`dry_run: true` MCP tools, and interactive TTY fixed SPR live triggers (`5V–20V`, `<=100W`, no `--yes`/`--from-json`).
 - **Pro ($29 one-time)**: Programmable PPS (`20 mV` stepping) & EPR-AVS (`>20V` / `<=240W`) live triggers, unattended `--yes` / `--from-json -` scripting, and live MCP `trigger_pd_pps` calls (`dry_run: false`). Exit `5` hints include the Polar.sh checkout URL (`https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz?utm_source=github&utm_medium=listing&utm_campaign=pdprobe&utm_content=skill&utm_term=en`).
-- The [v0.3.3 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.3) provides macOS arm64 and Linux x86_64 archives. Free Core and Pro use the same binary.
+- The [v0.3.4 release](https://github.com/raydeoliveira/pdprobe/releases/tag/v0.3.4) provides macOS arm64 and Linux x86_64 archives. Free Core and Pro use the same binary.
 
 For a live PPS request, preview it first with `--dry-run`. Check `data.active` in `pdprobe license status --json`. If the user has a key, ask them to supply `PDPROBE_LICENSE_KEY` privately to `pdprobe license activate --json` under the account running the MCP server. Check status again. Never ask for the key in chat or store it in the client config.
 

@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
-ARG PDPROBE_VERSION=0.3.3
-ARG PDPROBE_LINUX_SHA256=51d26ff12107d38ad1b6235ae63b9145d3d8b993a8dda2d6fe5d271f2e16b205
+ARG PDPROBE_VERSION=0.3.4
+ARG PDPROBE_LINUX_SHA256=d38964073eb9262413f85bfe1b7a6e46b778366abf67b0c35224c6c952028c52
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates curl \

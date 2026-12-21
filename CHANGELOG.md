@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4
+
+- Pro links in the CLI now tell Polar that checkout started in PDProbe. The link contains no device readings or license key. Run `pdprobe license status --json` to see the link on a free installation.
+
 ## 0.3.2
 
 - Compare 3 A and 5 A cable limits for six Xiaomi and Samsung USB-C chargers with `pdprobe audit --charger AD652G --at-mv 20000`. Check how sharing a port changes the AD652G rating or compare Samsung PPS ranges at a specific voltage.
