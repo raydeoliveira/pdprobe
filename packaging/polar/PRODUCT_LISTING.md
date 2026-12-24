@@ -10,7 +10,6 @@
 ## Price & Billing Model
 - **$29 USD** — One-time purchase ([Polar Checkout](https://buy.polar.sh/polar_cl_oS3ab3YwDFdjshc4Fd3dTqa6cGsnJKJyHUnlt2fWdQz), Perpetual License, v0.x updates included, up to 3 personal machines).
 - **Free Core** ships in the same **285,552-byte** stripped macOS `arm64` binary (`probe`, `audit` with charger/cable bottleneck diagnostics, `telemetry` with session min/avg/max/mWh summary, `reset`, `--dry-run`, `--describe`, read-only/`dry_run: true` MCP tools, AND interactive fixed SPR `5V–20V` live triggers).
-- **Open-Source Compile Seam**: Building from source with `-DOSS_EDITION` (`make release OSS_EDITION=1`) unlocks all features offline with zero license checks.
 
 ## Summary
 Replace Windows-only vendor tools for Power-Z KM003C, FNIRSI FNB58, and Apple Silicon USB-C ports with a single zero-dependency C17 CLI (`pdprobe` / `pdctl`), static library (`libpdprobe.a`), and local stdio MCP server (`2025-03-26`). Diagnose MacBook charger/cable bottlenecks with no dongle attached, stream VBUS/IBUS/Power/CC/D+/D-/Temp telemetry, and trigger PD/PPS/EPR-AVS voltages with atomic snapshots and automatic 5V rollback.
